@@ -10,7 +10,7 @@ import { Button } from "@/components/ui/button";
 import { EmptyState } from "@/components/app/cards";
 
 export const Route = createFileRoute("/_authenticated/kurucu/iletisim")({
-  head: () => ({ meta: [{ title: "Kullanıcı İletileri — Kurucu Paneli" }] }),
+  head: () => ({ meta: [{ title: "Kullanıcı İletileri — Kurucu Paneli" }, { name: "description", content: "Kurucu panelinde kullanıcıların iletilerini inceleyin." }, { property: "og:title", content: "Kullanıcı İletileri — Kurucu Paneli" }, { property: "og:description", content: "Kurucu panelinde kullanıcıların iletilerini inceleyin." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: ContactInbox,
 });
 

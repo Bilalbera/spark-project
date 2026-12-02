@@ -12,7 +12,7 @@ import { ProfileHero, PremiumName } from "@/components/app/premium";
 import { ProfileCustomizationForm } from "@/components/app/ProfileCustomizationForm";
 
 export const Route = createFileRoute("/_authenticated/profil")({
-  head: () => ({ meta: [{ title: "Profilim — Bilal Efendi" }, { name: "description", content: "Favorilerin, listen, izleme geçmişin ve arkadaşların." }] }),
+  head: () => ({ meta: [{ title: "Profilim — Bilal Efendi" }, { name: "description", content: "Favorilerin, listen, izleme geçmişin ve arkadaşların." }, { property: "og:title", content: "Profilim — Bilal Efendi" }, { property: "og:description", content: "Favorilerin, listen, izleme geçmişin ve arkadaşların." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: MyProfile,
 });
 

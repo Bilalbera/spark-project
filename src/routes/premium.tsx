@@ -9,7 +9,7 @@ import { isPremium, premiumDaysLeft } from "@/lib/premium";
 import { Button } from "@/components/ui/button";
 
 export const Route = createFileRoute("/premium")({
-  head: () => ({ meta: [{ title: "Premium — Bilal Efendi" }, { name: "description", content: "30 günlük ücretsiz Bilal Efendi Premium denemesi." }] }),
+  head: () => ({ meta: [{ title: "Premium — Bilal Efendi" }, { name: "description", content: "30 günlük ücretsiz Bilal Efendi Premium denemesi." }, { property: "og:title", content: "Premium — Bilal Efendi" }, { property: "og:description", content: "30 günlük ücretsiz Bilal Efendi Premium denemesi." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: Premium,
 });
 

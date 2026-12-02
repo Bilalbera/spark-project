@@ -1,8 +1,9 @@
 # Roadmap
 
-- [ ] Seri görsellerinin yayın sonrası erişimini düzelt; kullanıcının hatalı görsel örneği bekleniyor.
-- [ ] Kişiselleştirme alanlarını ve şema önbelleğini doğrula/düzelt.
-- [ ] Kurucu kullanıcı yönetimine gün seçerek Premium verme ekle ve doğrula.
+- [x] Seri ve bölüm görsellerindeki süresi dolmuş YouTube küçük resim adreslerini düzelt ve doğrula.
+- [x] Bağlı Cloud veritabanında kişiselleştirme alanlarını ve şema önbelleğini doğrula/düzelt.
+- [x] Kurucu kullanıcı yönetimine gün seçerek Premium verme ekle ve test hesabında doğrula.
+- [ ] Cloudflare sitesinin ayrı veritabanına kişiselleştirme/Premium onarımını uygula — bu veritabanına araç erişimi yok; supabase/sql/profile_customization_and_founder_premium.sql hazır.
 
 - [x] Yayın ana sayfası, seri ve bölüm izleme
 - [x] Google girişi, profil ve kullanıcı kurulumu

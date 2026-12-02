@@ -17,7 +17,7 @@ import { formatTime, isOnline, relativeTime } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/mesajlar")({
   validateSearch: z.object({ c: z.string().optional() }),
-  head: () => ({ meta: [{ title: "Mesajlar — Bilal Efendi" }, { name: "description", content: "Arkadaşlarınla gerçek zamanlı sohbet." }] }),
+  head: () => ({ meta: [{ title: "Mesajlar — Bilal Efendi" }, { name: "description", content: "Arkadaşlarınla gerçek zamanlı sohbet." }, { property: "og:title", content: "Mesajlar — Bilal Efendi" }, { property: "og:description", content: "Arkadaşlarınla gerçek zamanlı sohbet." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: Messages,
 });
 

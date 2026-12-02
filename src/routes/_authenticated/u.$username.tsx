@@ -11,7 +11,7 @@ import { openConversation } from "@/lib/social";
 import { formatDate, isOnline, relativeTime } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/u/$username")({
-  head: () => ({ meta: [{ title: "Kullanıcı Profili — Bilal Efendi" }, { name: "description", content: "Kullanıcı profili." }] }),
+  head: () => ({ meta: [{ title: "Kullanıcı Profili — Bilal Efendi" }, { name: "description", content: "Kullanıcı profili." }, { property: "og:title", content: "Kullanıcı Profili — Bilal Efendi" }, { property: "og:description", content: "Kullanıcı profili." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: UserProfile,
 });
 

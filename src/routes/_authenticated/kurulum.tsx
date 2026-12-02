@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label";
 import { UserAvatar } from "@/components/app/cards";
 
 export const Route = createFileRoute("/_authenticated/kurulum")({
-  head: () => ({ meta: [{ title: "Profilini Kur — Bilal Efendi" }, { name: "description", content: "Kullanıcı adını ve avatarını belirle." }] }),
+  head: () => ({ meta: [{ title: "Profilini Kur — Bilal Efendi" }, { name: "description", content: "Kullanıcı adını ve avatarını belirle." }, { property: "og:title", content: "Profilini Kur — Bilal Efendi" }, { property: "og:description", content: "Kullanıcı adını ve avatarını belirle." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: Onboarding,
 });
 

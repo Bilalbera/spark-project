@@ -16,7 +16,7 @@ import { cn } from "@/lib/utils";
 import { isOnline, relativeTime } from "@/lib/format";
 
 export const Route = createFileRoute("/_authenticated/arkadaslar")({
-  head: () => ({ meta: [{ title: "Arkadaşlar — Bilal Efendi" }, { name: "description", content: "Arkadaşların, istekler ve kullanıcı arama." }] }),
+  head: () => ({ meta: [{ title: "Arkadaşlar — Bilal Efendi" }, { name: "description", content: "Arkadaşların, istekler ve kullanıcı arama." }, { property: "og:title", content: "Arkadaşlar — Bilal Efendi" }, { property: "og:description", content: "Arkadaşların, istekler ve kullanıcı arama." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: Friends,
 });
 

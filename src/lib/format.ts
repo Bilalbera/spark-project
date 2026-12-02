@@ -37,6 +37,12 @@ export function normalizeImageUrl(value?: string | null) {
   if (!candidate) return null;
   try {
     const parsed = new URL(candidate);
+    // YouTube Studio thumbnail links contain short-lived signatures. Use the
+    // public thumbnail for the same video instead of persisting those tokens.
+    if (/(^|\.)ytimg\.com$/.test(parsed.hostname)) {
+      const video = /^\/vi(?:_webp)?\/([\w-]{11})\//.exec(parsed.pathname)?.[1];
+      if (video) return `https://img.youtube.com/vi/${video}/hqdefault.jpg`;
+    }
     return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : null;
   } catch {
     return candidate.startsWith("/") && !candidate.startsWith("//") ? candidate : null;

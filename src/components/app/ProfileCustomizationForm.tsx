@@ -124,7 +124,11 @@ function Choice({ label, value, options, onChange }: { label: string; value: str
   return (
     <div className="space-y-1.5">
       <Label>{label}</Label>
-      <Select value={safeValue} onValueChange={onChange}>
+      <Select value={safeValue} onValueChange={(next) => {
+        // The form's hidden native select can emit an empty reset during mount.
+        // Only persist an actual option, never that transient value.
+        if (options.some((option) => option.id === next)) onChange(next);
+      }}>
         <SelectTrigger><SelectValue /></SelectTrigger>
         <SelectContent>{options.map((option) => <SelectItem key={option.id} value={option.id}>{option.label}</SelectItem>)}</SelectContent>
       </Select>
