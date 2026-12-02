@@ -839,6 +839,7 @@ export type Database = {
         Returns: boolean
       }
       is_premium: { Args: { _user_id: string }; Returns: boolean }
+      grant_premium_days: { Args: { _user_id: string; _days: number }; Returns: string }
       register_episode_view: {
         Args: { _episode_id: string }
         Returns: undefined

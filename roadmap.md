@@ -1,5 +1,9 @@
 # Roadmap
 
+- [ ] Seri görsellerinin yayın sonrası erişimini düzelt; kullanıcının hatalı görsel örneği bekleniyor.
+- [ ] Kişiselleştirme alanlarını ve şema önbelleğini doğrula/düzelt.
+- [ ] Kurucu kullanıcı yönetimine gün seçerek Premium verme ekle ve doğrula.
+
 - [x] Yayın ana sayfası, seri ve bölüm izleme
 - [x] Google girişi, profil ve kullanıcı kurulumu
 - [x] Arkadaşlık, mesajlaşma ve bildirimler

@@ -826,6 +826,10 @@ export type Database = {
         Args: { _other_user_id: string }
         Returns: string
       }
+      grant_premium_days: {
+        Args: { _days: number; _user_id: string }
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

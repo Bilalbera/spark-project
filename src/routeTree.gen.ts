@@ -25,6 +25,7 @@ import { Route as IzleIdRouteImport } from './routes/izle.$id'
 import { Route as SeriSlugRouteImport } from './routes/seri.$slug'
 import { Route as AuthenticatedKurucuIndexRouteImport } from './routes/_authenticated/kurucu.index'
 import { Route as AuthenticatedKurucuBolumlerRouteImport } from './routes/_authenticated/kurucu.bolumler'
+import { Route as AuthenticatedKurucuIletisimRouteImport } from './routes/_authenticated/kurucu.iletisim'
 import { Route as AuthenticatedKurucuIstatistiklerRouteImport } from './routes/_authenticated/kurucu.istatistikler'
 import { Route as AuthenticatedKurucuKategorilerRouteImport } from './routes/_authenticated/kurucu.kategoriler'
 import { Route as AuthenticatedKurucuKullanicilarRouteImport } from './routes/_authenticated/kurucu.kullanicilar'
@@ -112,6 +113,12 @@ const AuthenticatedKurucuBolumlerRoute =
     path: '/bolumler',
     getParentRoute: () => AuthenticatedKurucuRoute,
   } as any)
+const AuthenticatedKurucuIletisimRoute =
+  AuthenticatedKurucuIletisimRouteImport.update({
+    id: '/iletisim',
+    path: '/iletisim',
+    getParentRoute: () => AuthenticatedKurucuRoute,
+  } as any)
 const AuthenticatedKurucuIstatistiklerRoute =
   AuthenticatedKurucuIstatistiklerRouteImport.update({
     id: '/istatistikler',
@@ -157,6 +164,7 @@ export interface FileRoutesByFullPath {
   '/izle/$id': typeof IzleIdRoute
   '/seri/$slug': typeof SeriSlugRoute
   '/kurucu/bolumler': typeof AuthenticatedKurucuBolumlerRoute
+  '/kurucu/iletisim': typeof AuthenticatedKurucuIletisimRoute
   '/kurucu/istatistikler': typeof AuthenticatedKurucuIstatistiklerRoute
   '/kurucu/kategoriler': typeof AuthenticatedKurucuKategorilerRoute
   '/kurucu/kullanicilar': typeof AuthenticatedKurucuKullanicilarRoute
@@ -178,6 +186,7 @@ export interface FileRoutesByTo {
   '/izle/$id': typeof IzleIdRoute
   '/seri/$slug': typeof SeriSlugRoute
   '/kurucu/bolumler': typeof AuthenticatedKurucuBolumlerRoute
+  '/kurucu/iletisim': typeof AuthenticatedKurucuIletisimRoute
   '/kurucu/istatistikler': typeof AuthenticatedKurucuIstatistiklerRoute
   '/kurucu/kategoriler': typeof AuthenticatedKurucuKategorilerRoute
   '/kurucu/kullanicilar': typeof AuthenticatedKurucuKullanicilarRoute
@@ -202,6 +211,7 @@ export interface FileRoutesById {
   '/izle/$id': typeof IzleIdRoute
   '/seri/$slug': typeof SeriSlugRoute
   '/_authenticated/kurucu/bolumler': typeof AuthenticatedKurucuBolumlerRoute
+  '/_authenticated/kurucu/iletisim': typeof AuthenticatedKurucuIletisimRoute
   '/_authenticated/kurucu/istatistikler': typeof AuthenticatedKurucuIstatistiklerRoute
   '/_authenticated/kurucu/kategoriler': typeof AuthenticatedKurucuKategorilerRoute
   '/_authenticated/kurucu/kullanicilar': typeof AuthenticatedKurucuKullanicilarRoute
@@ -226,6 +236,7 @@ export interface FileRouteTypes {
     | '/izle/$id'
     | '/seri/$slug'
     | '/kurucu/bolumler'
+    | '/kurucu/iletisim'
     | '/kurucu/istatistikler'
     | '/kurucu/kategoriler'
     | '/kurucu/kullanicilar'
@@ -247,6 +258,7 @@ export interface FileRouteTypes {
     | '/izle/$id'
     | '/seri/$slug'
     | '/kurucu/bolumler'
+    | '/kurucu/iletisim'
     | '/kurucu/istatistikler'
     | '/kurucu/kategoriler'
     | '/kurucu/kullanicilar'
@@ -270,6 +282,7 @@ export interface FileRouteTypes {
     | '/izle/$id'
     | '/seri/$slug'
     | '/_authenticated/kurucu/bolumler'
+    | '/_authenticated/kurucu/iletisim'
     | '/_authenticated/kurucu/istatistikler'
     | '/_authenticated/kurucu/kategoriler'
     | '/_authenticated/kurucu/kullanicilar'
@@ -404,6 +417,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedKurucuBolumlerRouteImport
       parentRoute: typeof AuthenticatedKurucuRoute
     }
+    '/_authenticated/kurucu/iletisim': {
+      id: '/_authenticated/kurucu/iletisim'
+      path: '/iletisim'
+      fullPath: '/kurucu/iletisim'
+      preLoaderRoute: typeof AuthenticatedKurucuIletisimRouteImport
+      parentRoute: typeof AuthenticatedKurucuRoute
+    }
     '/_authenticated/kurucu/istatistikler': {
       id: '/_authenticated/kurucu/istatistikler'
       path: '/istatistikler'
@@ -444,6 +464,7 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedKurucuRouteChildren {
   AuthenticatedKurucuBolumlerRoute: typeof AuthenticatedKurucuBolumlerRoute
+  AuthenticatedKurucuIletisimRoute: typeof AuthenticatedKurucuIletisimRoute
   AuthenticatedKurucuIstatistiklerRoute: typeof AuthenticatedKurucuIstatistiklerRoute
   AuthenticatedKurucuKategorilerRoute: typeof AuthenticatedKurucuKategorilerRoute
   AuthenticatedKurucuKullanicilarRoute: typeof AuthenticatedKurucuKullanicilarRoute
@@ -453,6 +474,7 @@ interface AuthenticatedKurucuRouteChildren {
 
 const AuthenticatedKurucuRouteChildren: AuthenticatedKurucuRouteChildren = {
   AuthenticatedKurucuBolumlerRoute: AuthenticatedKurucuBolumlerRoute,
+  AuthenticatedKurucuIletisimRoute: AuthenticatedKurucuIletisimRoute,
   AuthenticatedKurucuIstatistiklerRoute: AuthenticatedKurucuIstatistiklerRoute,
   AuthenticatedKurucuKategorilerRoute: AuthenticatedKurucuKategorilerRoute,
   AuthenticatedKurucuKullanicilarRoute: AuthenticatedKurucuKullanicilarRoute,

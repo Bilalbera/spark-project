@@ -18,4 +18,5 @@
 - Keep YouTube lifecycle and custom controls in VideoPlayer, with progress persistence supplied by the watch route; this isolates UI changes from existing history and completion rules.
 - Allow dropdown portals to target the player container so settings remain accessible in browser fullscreen.
 - Uploaded MP4 sources reuse episodes.youtube_url and the existing media bucket; a native playback adapter shares controls and progress callbacks without requiring a database migration.
+- Founder Premium grants use a role-checked database RPC that computes expiry from the operation time; direct profile updates cannot bypass membership protection.
 - Keep the existing external site's saved schema in site-database.types and expose the generated client through site-client; Cloud provisioning must not erase the running site's types or migrate its accounts.

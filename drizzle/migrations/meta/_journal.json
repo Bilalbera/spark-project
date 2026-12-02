@@ -43,6 +43,13 @@
       "when": 1793620000000,
       "tag": "0005_single_premium_trial_and_upload_limit",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796197284288,
+      "tag": "0006_founder_premium_duration_and_profile_cache",
+      "breakpoints": true
     }
   ]
 }
