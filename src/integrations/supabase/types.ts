@@ -18,17 +18,18 @@ export type Database = {
         Row: {
           key: string
           updated_at: string
-          value: Json
+          value: NonNullable<Json>
         }
+        ComputedFields: never
         Insert: {
           key: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Update: {
           key?: string
           updated_at?: string
-          value?: Json
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -42,6 +43,7 @@ export type Database = {
           slug: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           emoji?: string | null
@@ -68,6 +70,7 @@ export type Database = {
           last_read_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           conversation_id: string
           last_read_at?: string
@@ -94,6 +97,7 @@ export type Database = {
           id: string
           last_message_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -112,6 +116,7 @@ export type Database = {
           episode_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           episode_id: string
@@ -139,6 +144,7 @@ export type Database = {
           id: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           episode_id: string
@@ -182,6 +188,7 @@ export type Database = {
           view_count: number
           youtube_url: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string | null
@@ -245,6 +252,7 @@ export type Database = {
           series_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           series_id: string
@@ -273,6 +281,7 @@ export type Database = {
           sender_id: string
           status: Database["public"]["Enums"]["request_status"]
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -295,6 +304,7 @@ export type Database = {
           friend_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           friend_id: string
@@ -317,6 +327,7 @@ export type Database = {
           title: string
           visible: boolean
         }
+        ComputedFields: never
         Insert: {
           category_id?: string | null
           created_at?: string
@@ -352,6 +363,7 @@ export type Database = {
           message_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           emoji: string
@@ -384,6 +396,7 @@ export type Database = {
           read_at: string | null
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           conversation_id: string
@@ -423,6 +436,7 @@ export type Database = {
           type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           body?: string | null
           created_at?: string
@@ -467,6 +481,7 @@ export type Database = {
           showcase_series_id: string | null
           username: string | null
         }
+        ComputedFields: never
         Insert: {
           accent_color?: string
           avatar_frame?: string
@@ -535,6 +550,7 @@ export type Database = {
           sort_order: number
           title: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -568,6 +584,7 @@ export type Database = {
           series_id: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           section_id: string
@@ -614,6 +631,7 @@ export type Database = {
           status: Database["public"]["Enums"]["content_status"]
           title: string
         }
+        ComputedFields: never
         Insert: {
           cover_url?: string | null
           created_at?: string
@@ -653,6 +671,7 @@ export type Database = {
           category_id: string
           series_id: string
         }
+        ComputedFields: never
         Insert: {
           category_id: string
           series_id: string
@@ -684,6 +703,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -703,6 +723,7 @@ export type Database = {
           user_id: string
           watched_at: string
         }
+        ComputedFields: never
         Insert: {
           episode_id: string
           id?: string
@@ -734,6 +755,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           completed?: boolean
           duration_seconds?: number | null
@@ -766,6 +788,7 @@ export type Database = {
           series_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           series_id: string
@@ -795,7 +818,10 @@ export type Database = {
         Args: { _request_id: string }
         Returns: undefined
       }
-      activate_free_premium: { Args: never; Returns: string }
+      activate_free_premium: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
       get_or_create_conversation: {
         Args: { _other_user_id: string }
         Returns: string
@@ -817,7 +843,7 @@ export type Database = {
         Returns: undefined
       }
       remove_friend: { Args: { _friend_id: string }; Returns: undefined }
-      touch_last_seen: { Args: never; Returns: undefined }
+      touch_last_seen: { Args: Record<PropertyKey, never>; Returns: undefined }
     }
     Enums: {
       app_role: "user" | "founder"
